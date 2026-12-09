@@ -1,0 +1,6 @@
+Flask
+tensorflow
+numpy
+scikit-learn
+joblib
+h5py

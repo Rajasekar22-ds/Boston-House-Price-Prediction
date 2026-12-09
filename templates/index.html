@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Boston House Price Prediction
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>
+            🏠 House Price Prediction
+        </h1>
+
+        <p>
+            ANN Regression Model using Boston Housing Dataset
+        </p>
+
+    </div>
+
+
+
+    <!-- FORM CARD -->
+
+    <div class="card">
+
+
+        <h2>
+            Enter House Details
+        </h2>
+
+
+        <form action="/predict" method="POST">
+
+
+            <div class="grid">
+
+
+                <!-- CRIM -->
+
+                <div class="input-box">
+
+                    <label>
+                        CRIM
+                    </label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        name="crim"
+                        placeholder="Crime rate"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- ZN -->
+
+                <div class="input-box">
+
+                    <label>
+                        ZN
+                    </label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        name="zn"
+                        placeholder="Residential land zone"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- INDUS -->
+
+                <div class="input-box">
+
+                    <label>
+                        INDUS
+                    </label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        name="indus"
+                        placeholder="Industrial area"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- CHAS -->
+
+                <div class="input-box">
+
+                    <label>
+                        CHAS
+                    </label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        name="chas"
+                        placeholder="0 or 1"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- NOX -->
+
+                <div class="input-box">
+
+                    <label>
+                        NOX
+                    </label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        name="nox"
+                        placeholder="Nitric oxide concentration"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- RM -->
+
+                <div class="input-box">
+
+                    <label>
+                        RM
+                    </label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        name="rm"
+                        placeholder="Average rooms"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- AGE -->
+
+                <div class="input-box">
+
+                    <label>
+                        AGE
+                    </label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        name="age"
+                        placeholder="Age of houses"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- DIS -->
+
+                <div class="input-box">
+
+                    <label>
+                        DIS
+                    </label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        name="dis"
+                        placeholder="Distance"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- RAD -->
+
+                <div class="input-box">
+
+                    <label>
+                        RAD
+                    </label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        name="rad"
+                        placeholder="Accessibility index"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- TAX -->
+
+                <div class="input-box">
+
+                    <label>
+                        TAX
+                    </label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        name="tax"
+                        placeholder="Tax rate"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- PTRATIO -->
+
+                <div class="input-box">
+
+                    <label>
+                        PTRATIO
+                    </label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        name="ptratio"
+                        placeholder="Pupil teacher ratio"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- B -->
+
+                <div class="input-box">
+
+                    <label>
+                        B
+                    </label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        name="b"
+                        placeholder="Demographic feature"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- LSTAT -->
+
+                <div class="input-box">
+
+                    <label>
+                        LSTAT
+                    </label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        name="lstat"
+                        placeholder="Lower status percentage"
+                        required
+                    >
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- BUTTON -->
+
+            <button type="submit">
+
+                Predict House Price
+
+            </button>
+
+
+        </form>
+
+
+        <!-- PREDICTION RESULT -->
+
+        {% if prediction is not none %}
+
+        <div class="result">
+
+            <h2>
+                🎯 Prediction Result
+            </h2>
+
+            <h1>
+
+                ${{ prediction }} Thousand
+
+            </h1>
+
+            <p>
+                Predicted Median House Price
+            </p>
+
+        </div>
+
+        {% endif %}
+
+
+
+        <!-- ERROR -->
+
+        {% if error %}
+
+        <div class="error">
+
+            {{ error }}
+
+        </div>
+
+        {% endif %}
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>
